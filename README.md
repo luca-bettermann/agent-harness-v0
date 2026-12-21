@@ -94,6 +94,8 @@ Pick one folder for the harness: your home folder, so every session gets it wher
    - fills the bucket seams for your tools;
    - runs the self-test, then confirms it.
 
+[docs/example.md](docs/example.md) shows a minimal result: Obsidian, Linear and Git as the three buckets, and one workflow seam.
+
 After that, nothing is asked for: every session started in that folder loads the principles and your seams by itself, and each skill brings its seams when it is used.
 
 To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from v0.1, which installed globally, remove its old skills first.
