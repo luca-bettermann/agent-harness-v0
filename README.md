@@ -65,12 +65,11 @@ Tested in Claude Code and Codex. Any agent whose hooks add a command's output to
 
 ## Install
 
-The tested route is npm plus the [skills CLI](https://github.com/vercel-labs/skills). A base package (or a project directly) declares the harness:
+The tested route is npm plus the [skills CLI](https://github.com/vercel-labs/skills). A project lists the harness as a dependency at a release tag; `skills sync` finds the skills of each direct dependency:
 
 ```json
 {
-  "devDependencies": { "agent-harness": "github:luca-bettermann/agent-harness#v0.2.0" },
-  "skills": ["npm:agent-harness"]
+  "devDependencies": { "agent-harness": "github:luca-bettermann/agent-harness#v0.2.0" }
 }
 ```
 
@@ -78,6 +77,8 @@ The tested route is npm plus the [skills CLI](https://github.com/vercel-labs/ski
 npm install
 npx skills@1.11.0 sync -y
 ```
+
+A base package that brings the harness along lists it as a dependency and adds `"skills": ["npm:agent-harness"]` to its own `package.json`, so projects that depend on the base get both.
 
 Commit `package-lock.json` (it pins the commit) and `skills-lock.json` (it pins the content). Reproduce with `npm ci` and a frozen sync. npm 12 needs `allow-git` for Git dependencies.
 
