@@ -108,7 +108,15 @@ runs the `load` tests in `test/` against recorded Claude Code and Codex hook pay
 
 ## Concepts and sources
 
-The harness builds on the [Agent Skills specification](https://agentskills.io); Andrej Karpathy's LLM wiki and his notes on LLM coding pitfalls; Fred Brooks, *No Silver Bullet*; digital gardens; Matt Pocock's [skills](https://github.com/mattpocock/skills), from which `scope`, `implement`, `triage`, `audit` and `retro` are built (his licence travels with them); Architecture Decision Records; and the skills CLI.
+The harness builds on:
+
+- the [Agent Skills specification](https://agentskills.io);
+- Andrej Karpathy's LLM wiki and his notes on LLM coding pitfalls;
+- Fred Brooks, *No Silver Bullet*;
+- digital gardens;
+- Matt Pocock's [skills](https://github.com/mattpocock/skills), from which `scope`, `implement`, `triage`, `audit` and `retro` are built (his licence travels with them);
+- Architecture Decision Records;
+- the [skills CLI](https://github.com/vercel-labs/skills).
 
 ## Licence
 
