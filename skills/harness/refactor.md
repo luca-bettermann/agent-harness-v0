@@ -9,8 +9,8 @@
    items. A finding that contradicts a recorded decision says why it is
    worth reopening.
 3. Recommend each change (fix, merge, split, remove, move) with its
-   evidence and the principle, decision or seam it serves. The person
-   decides each.
+   evidence and the principle, decision or seam it serves; the person
+   approves, in rounds.
 4. Carry out each accepted change as the calling skill says, then check
    that it holds.
 
