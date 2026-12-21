@@ -1,4 +1,4 @@
-// Tests for load.mjs. Each test builds a temporary skills root from this repo's harness
+// Tests for skills/harness/load.mjs. Each test builds a temporary skills root from this repo's harness
 // folder plus small fixture skills, and replays recorded hook payloads (test/fixtures/).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,8 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HARNESS = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const FIXTURES = path.join(HARNESS, 'test', 'fixtures');
+const TESTS = path.dirname(fileURLToPath(import.meta.url));
+const HARNESS = path.join(path.dirname(TESTS), 'skills', 'harness');
+const FIXTURES = path.join(TESTS, 'fixtures');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'load-test-'));
 after(() => fs.rmSync(TMP, { recursive: true, force: true }));
 
@@ -56,7 +57,7 @@ const write = (dir, skills) => {
     fs.writeFileSync(path.join(dir, name, 'SKILL.md'), typeof spec === 'string' ? spec : skillMd(name, spec));
   }
 };
-const copyHarness = dest => fs.cpSync(HARNESS, dest, { recursive: true, filter: p => !p.startsWith(path.join(HARNESS, 'test')) });
+const copyHarness = dest => fs.cpSync(HARNESS, dest, { recursive: true });
 
 // layout "flat": real folders in .agents/skills and .claude/skills.
 // layout "linked": the installer's chain .claude/skills/x -> .agents/skills/x -> node_modules/<pkg>/skills/x,
@@ -110,7 +111,12 @@ function run(proj, args, hook, { agent = '.claude' } = {}) {
   return result;
 }
 const session = (proj, extra = [], hook, opts) => run(proj, ['session', '--instructions', 'AGENTS.md', ...extra], hook, opts);
-const warningsOf = text => text.match(/<harness-warnings>\n([\s\S]*?)\n<\/harness-warnings>/)?.[1].split('\n') ?? [];
+// The warning lines of a warnings block, after checking that it ends by naming setup.md once.
+const warningsOf = text => {
+  const lines = text.match(/<harness-warnings>\n([\s\S]*?)\n<\/harness-warnings>/)?.[1].split('\n') ?? [];
+  if (lines.length) assert.match(lines.pop(), /^See .*\/harness\/setup\.md\.$/);
+  return lines;
+};
 const seamNames = text => [...text.matchAll(/<seam name="([^"]+)"/g)].map(m => m[1]);
 const lastLine = text => text.split('\n').at(-1);
 const CODE = /^code word: [\w]+:[\w:-]*:[0-9a-f]{6}$/;
@@ -281,20 +287,20 @@ test('usage errors exit 2 with a message on stderr', () => {
   }
 });
 
-// Warnings: each fires on a broken fixture and is gone once fixed; every line names setup.md.
+// Warnings: each fires on a broken fixture and is gone once fixed; the block names setup.md once.
 const warns = (proj, args = ['--instructions', 'AGENTS.md']) =>
   warningsOf(run(proj, ['session', ...args, '--tested'], payload('claude-session-startup', proj)).text);
 
-test('a sound setup prints no warnings, and each warning line names setup.md', () => {
+test('a sound setup prints no warnings, and the warnings block names setup.md', () => {
   assert.deepEqual(warns(project()), []);
   const proj = project();
   const lines = warningsOf(session(proj, [], payload('claude-session-startup', proj)).text);
-  assert.deepEqual(lines, [`- setup unconfirmed (see ${path.join(proj, '.claude/skills/harness/setup.md')})`]);
+  assert.deepEqual(lines, ['- setup unconfirmed']);
 });
 
 test('warning: no --instructions, missing file, no Buckets block', () => {
   const proj = project();
-  assert.match(warns(proj, [])[0], /^- no --instructions given \(see .*\/harness\/setup\.md\)$/);
+  assert.match(warns(proj, [])[0], /^- no --instructions given$/);
   assert.match(warns(proj, ['--instructions', 'MISSING.md'])[0], new RegExp(`instructions file ${proj}/MISSING.md not found`));
   const none = project({ instructions: '# Project\n\nNo buckets here.\n' });
   assert.deepEqual(warns(none).map(w => w.replace(/ \(see .*\)$/, '')), [`- no Buckets block in ${none}/AGENTS.md`]);
@@ -350,7 +356,7 @@ test('warning: unreadable metadata, never a silent skip', () => {
   };
   for (const [name, metadata] of Object.entries(variants)) {
     const proj = project({ own: { [name]: { metadata } } });
-    assert.deepEqual(warns(proj), [`- unreadable metadata in ${path.join(proj, '.claude/skills', name, 'SKILL.md')} (see ${path.join(proj, '.claude/skills/harness/setup.md')})`], name);
+    assert.deepEqual(warns(proj), [`- unreadable metadata in ${path.join(proj, '.claude/skills', name, 'SKILL.md')}`], name);
   }
   const ok = ['metadata:', '  extends: "implement"', '  version: 1.0.0', '  note: >-', '    folded', '    text'];
   const proj = project({ own: { quoted: { metadata: ok } } });
@@ -364,7 +370,7 @@ test('warning: unfilled slots, per bucket; a heading without content does not fi
   const tracker = { body: `${fills(partial, 'MK-TASKS')}\n## Operation: retire\n\n### Note\n` };
   const lines = warns(project({ base: { tracker } }));
   assert.equal(lines.length, 1);
-  assert.match(lines[0], /^- Tasks: no selected seam fills "State: retired", "Operation: retire" \(see /);
+  assert.match(lines[0], /^- Tasks: no selected seam fills "State: retired", "Operation: retire"$/);
   // An unselected seam that fills them does not count; a selected one does.
   const extra = { 'tracker-extra': { body: fills(['state: Retired', 'OPERATION: RETIRE'], 'MK-EXTRA') } };
   assert.equal(warns(project({ base: { tracker }, own: extra })).length, 1);
@@ -375,7 +381,7 @@ test('warning: unfilled slots, per bucket; a heading without content does not fi
 test('slots read from principles.md match the signed inventory', () => {
   const empty = { body: 'Nothing here yet.' };
   const lines = warns(project({ base: { tracker: empty }, own: { wiki: empty, 'git-flow': empty } }));
-  const listed = lines.map(l => l.match(/^- (\w+): no selected seam fills (.*) \(see /)).map(m => [m[1], m[2]]);
+  const listed = lines.map(l => l.match(/^- (\w+): no selected seam fills (.*)$/)).map(m => [m[1], m[2]]);
   assert.deepEqual(listed, Object.entries(SLOTS).map(([b, slots]) => [b, slots.map(s => `"${s}"`).join(', ')]));
 });
 
@@ -407,4 +413,19 @@ test('a Claude read of .claude/skills/<x>/SKILL.md counts when load is called th
   hook.tool_input.file_path = path.join(proj, '.claude/skills/implement/SKILL.md');
   const r = run(proj, ['skill', '--tested'], hook, { agent: '.agents' });
   assert.deepEqual(seamNames(r.text), ['tdd']);
+});
+
+test('a path that only starts like a SKILL.md, such as a backup, prints nothing', () => {
+  const proj = project();
+  const hook = payload('claude-posttooluse-read', proj);
+  hook.tool_input.file_path = path.join(proj, '.claude/skills/implement/SKILL.md.bak');
+  assert.equal(run(proj, ['skill', '--tested'], hook).stdout, '');
+});
+
+test('a failing load still tells the model, in a warnings block, and exits 0', () => {
+  const proj = project({ layout: 'flat' });
+  fs.rmSync(path.join(proj, '.claude/skills/harness/principles.md'));
+  const r = session(proj, ['--tested'], payload('claude-session-startup', proj));
+  assert.equal(r.status, 0);
+  assert.match(r.text, /^<harness-warnings>\n- load failed: /);
 });

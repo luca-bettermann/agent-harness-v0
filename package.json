@@ -2,6 +2,6 @@
   "name": "agent-harness",
   "private": true,
   "scripts": {
-    "test": "node --test skills/harness/test/*.test.mjs"
+    "test": "node --test test/*.test.mjs"
   }
 }

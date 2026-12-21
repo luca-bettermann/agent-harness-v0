@@ -20,8 +20,8 @@ license: MIT
    isolated from each other and joined before the final verify. If a check
    can't be built as agreed, stop, log why and what exists, and set the
    ticket back to the state to scope.
-4. Build the checks first. A reason that must last is recorded in Source,
-   in the change request.
+4. Build the checks first, then the planned parts. A reason that must
+   last is recorded in Source, in the change request.
 5. Run `verify` on each new version, the joined one included; fix and
    repeat until the verdict is ready to accept.
 6. Hand over: have `verify` post that verdict on the change request, and

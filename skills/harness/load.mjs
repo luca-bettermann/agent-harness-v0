@@ -40,10 +40,7 @@ function parse(file) {
       if (key === 'metadata') {
         if (value) unreadable = true; // inline map
         else inMetadata = true;
-      } else if (/^[>|]/.test(value)) {
-        meta[key] = '';
-        block = { obj: meta, key, indent };
-      } else meta[key] = unquote(value);
+      } else if (!/^[>|]/.test(value)) meta[key] = unquote(value);
       continue;
     }
     if (!inMetadata) continue;
@@ -170,10 +167,10 @@ function session(hook, opts) {
   }
   if (!opts.tested) warnings.push('setup unconfirmed');
 
-  const event = hook.hook_event_name ?? 'SessionStart';
+  const event = EVENT;
   const out = [];
   if (warnings.length && event !== 'SubagentStart')
-    out.push(tag('harness-warnings', {}, warnings.map(w => `- ${w} (see ${SETUP})`).join('\n')));
+    out.push(tag('harness-warnings', {}, [...warnings.map(w => `- ${w}`), `See ${SETUP}.`].join('\n')));
   out.push(tag('harness-principles', { path: principlesFile }, principles));
   for (const bucket of BUCKETS)
     for (const s of (buckets?.[bucket]?.seams ?? []).map(n => byName.get(n)).filter(Boolean))
@@ -200,8 +197,9 @@ function calledSkills(hook, skills) {
   // that is an installed skill's file, also through another agent's linked skills folder.
   const cwd = hook.cwd ?? process.cwd();
   const strings = v => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
-  for (const str of strings(input))
-    for (const [token] of str.matchAll(/[^\s'"`=<>|;&()]*SKILL\.md/g)) {
+  for (const str of strings(input).filter(s => s.includes('SKILL.md')))
+    for (const token of new Set([str, ...str.split(/['"`]/), ...str.split(/[\s'"`=<>|;&()]+/)])) {
+      if (!token.endsWith('SKILL.md')) continue;
       const file = path.resolve(cwd, token), r = real(file);
       const s = skills.find(s => file === s.file || (r !== null && r === real(s.file)));
       if (s) add(s.name);
@@ -211,7 +209,7 @@ function calledSkills(hook, skills) {
 
 function skill(hook, opts) {
   const { skills, harnessFiles } = installed();
-  const event = hook.hook_event_name ?? 'SessionStart';
+  const event = EVENT;
   const seams = target => seamsOf(skills, target)
     .map(s => tag('seam', { name: s.name, extends: target, path: s.file }, s.body));
   const out = [];
@@ -255,13 +253,15 @@ if (!opts) {
   process.stderr.write(`${USAGE}\n`);
   process.exit(2);
 }
+const HOOK = readHook();
+const EVENT = HOOK.hook_event_name ?? 'SessionStart';
 try {
-  const hook = readHook();
-  const text = cmd === 'session' ? session(hook, opts) : skill(hook, opts);
-  if (text) {
-    const hookEventName = hook.hook_event_name ?? 'SessionStart';
-    process.stdout.write(`${JSON.stringify({ hookSpecificOutput: { hookEventName, additionalContext: text } })}\n`);
-  }
+  const text = cmd === 'session' ? session(HOOK, opts) : skill(HOOK, opts);
+  if (text)
+    process.stdout.write(`${JSON.stringify({ hookSpecificOutput: { hookEventName: EVENT, additionalContext: text } })}\n`);
 } catch (e) {
-  process.stderr.write(`load: ${e.message}\n`); // a hook must not fail the agent: exit 0
+  // A hook must not fail the agent (exit 0), but the failure must reach the model.
+  process.stderr.write(`load: ${e.message}\n`);
+  const additionalContext = tag('harness-warnings', {}, `- load failed: ${e.message}\nSee ${SETUP}.`);
+  process.stdout.write(`${JSON.stringify({ hookSpecificOutput: { hookEventName: EVENT, additionalContext } })}\n`);
 }

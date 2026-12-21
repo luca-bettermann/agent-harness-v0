@@ -2,9 +2,8 @@
 name: verify
 description: >-
   Check a change request against its ticket and the standards of where it
-  lands, and give a verdict for one version. Use after each step that
-  produces output, before calling work done, and on a handed-over change
-  request before it is accepted.
+  lands, and give a verdict for one version. Use on each new version of a
+  change request, and when reviewing one before it is accepted.
 license: MIT
 metadata:
   uses: implement
@@ -19,8 +18,9 @@ The input is a ticket and its change request; ask if either is missing.
 2. Run every check that has no result for this version, criterion and
    check in a posted verdict; take the other results from that verdict.
    Inspect each result and its errors in full. For a criterion a person
-   judges, keep what they must see and describe it; the person decides.
-   What you make only to look at stays out of the change request.
+   judges, keep the evidence available to them: describe it in the
+   verdict and link any visual where the Tasks or Source seam puts it; the
+   person decides. Temporary working files stay out of Source.
 3. Standards: read the whole change request against each principle, the
    documented standards of where it lands, and the seams on `implement`.
    Name anything it changes beyond the ticket, and each finding with the

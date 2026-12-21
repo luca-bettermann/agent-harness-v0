@@ -19,11 +19,8 @@
   "tool_response": {
     "type": "text",
     "file": {
-      "filePath": ".claude/skills/implement/SKILL.md",
-      "content": "---\nname: implement\ndescription: >-\n  Build one ready ticket in a change request of its own. Plan, build the\n  agreed checks first, verify after each step, and hand the change request\n  over with a verdict ready to accept. Use when the user names a ticket to\n  build.\nlicense: MIT\n---\n\n# Implement\n\n1. Read the ticket: state its outcome, criteria and checks. Start only a\n   ready ticket whose blockers are all closed; otherwise say what is\n   missing.\n2. Start: set it in progress and open its change request, which names the\n   ticket and where no one else writes.\n3. Plan how each check is built, and the parts. Parts built in parallel are\n   isolated from each other and joined before the final verify. If a check\n   can't be built as agreed, stop and set the ticket to scope.\n4. Build: each check exists before the work it checks. A reason that must\n   last is recorded in Source, in the change request.\n5. Verify after each step that produces output, and once more for the\n   latest version; fix and repeat until the verdict is ready to accept.\n6. Hand over: post the final verdict with the change request and link it\n   from the ticket, and log the Outcome (what was built, the decisions and\n   their reasons), listing first any criterion a person must still judge.\n   Each finding outside the ticket becomes a ticket in backlog.\n\nDone when the change request is handed over with a verdict ready to accept\nfor its latest version, the Outcome is logged, and every outside finding is\na ticket. A person accepts the change request; the ticket is then closed\nwith its criteria ticked, and `triage` closes any that stayed open.\n",
-      "numLines": 34,
-      "startLine": 1,
-      "totalLines": 34
+      "filePath": "/project/.claude/skills/implement/SKILL.md",
+      "content": "(trimmed)"
     }
   },
   "tool_use_id": "tool_use-0001",

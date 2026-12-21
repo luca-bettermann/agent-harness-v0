@@ -25,7 +25,7 @@ Any skill can **create** a ticket in backlog with a one-line outcome, so nothing
 `scope` asks how deep to go:
 
 - **settle**: work through the open decisions with you, in rounds, and stop. No tickets.
-- **map**: cut the work into outcomes and their blockers, without criteria. You approve the map; the tickets go to *to scope*. This is how a discussed project becomes a backlog.
+- **map**: cut the work into outcomes and their blockers, without criteria. You approve the map; the tickets go to *to scope*.
 - **full**: give one ticket, or a few, acceptance criteria and a check for each. You approve; they go to *ready*.
 
 A mapped ticket later goes through `scope` at full depth on its own, in blocker order.
@@ -36,4 +36,4 @@ A mapped ticket later goes through `scope` at full depth on its own, in blocker 
 
 ## Your tracker
 
-The harness names only the states and the operations (create, read, edit, list by state, set state, set order, log entry, tick a criterion, close, retire). The Tasks seam your Buckets block picks says how each is done in your tracker, and what one outcome means for you. `load` warns about any it leaves out.
+The harness names only the states and the operations, [listed in the principles](../skills/harness/principles.md). The Tasks seam your Buckets block picks says how each is done in your tracker, and what one outcome means for you. `load` warns about any it leaves out.

@@ -35,20 +35,25 @@ The rules for all three are in [`skills/harness/principles.md`](skills/harness/p
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/layers-dark.svg">
-  <img alt="The instance pins agent-base, which pins agent-harness. load prints the harness's principles and steps, the seams of agent-base and the instance, and the instance's Buckets block picks the bucket seams." src=".github/layers-light.svg">
+  <img alt="The folder you work in can pin a base package, which builds on agent-harness. The agent reads the bucket locations and the workflow steps; the hooks add the principles, the selected seams and the shared refactor loop." src=".github/layers-light.svg">
 </picture>
 
 Where a line belongs depends on what makes it change:
 
 - **Nothing** (the same for everyone): this harness.
 - **The person**: a base package of seams and extras, such as `agent-base`.
-- **The place you work** (your home folder or a workspace): its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions. Repositories stay self-contained: their own `AGENTS.md` describes only themselves.
+- **The place you work** (your home folder or a workspace): its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions.
 
 ## Seams
 
 A seam is an ordinary skill that says *how* a core step is done here: test-first in `implement`, how Linear maps the ticket states, how Git carries a change request. Core skills decide what happens; seams decide how. A seam never adds or skips a step.
 
-- A **workflow seam** names the core skill it extends: `metadata.extends: implement`.
+- A **workflow seam** names the skills (or the shared `refactor` loop) it extends, separated by spaces, in its frontmatter:
+
+  ```yaml
+  metadata:
+    extends: implement
+  ```
 - A **bucket seam** is picked by the project's Buckets block: `- Tasks: team DEV (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
 - No skill takes a core skill's name.
 
@@ -56,14 +61,14 @@ A seam is an ordinary skill that says *how* a core step is done here: test-first
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/load-dark.svg">
-  <img alt="Hooks call load at two moments. At every fresh context it prints the principles and the bucket seams the Buckets block picks. When a skill is called, typed or read, it prints that skill's seams and what its uses key names." src=".github/load-light.svg">
+  <img alt="Hooks call load at two moments. At every fresh context it prints the principles and the bucket seams the Buckets block picks. When a skill is called, typed or read, it prints that skill's seams, plus the refactor loop for triage, garden and audit and implement's seams for verify." src=".github/load-light.svg">
 </picture>
 
-`skills/harness/load.mjs` (Node, no dependencies, no state) runs from the agent's hooks.
+`skills/harness/load.mjs` (Node 20 or later, no dependencies, no state) runs from the agent's hooks.
 
 Output comes in tagged blocks, warnings first. Until setup is confirmed, each output ends with a code word, which is how the self-test proves every path.
 
-Tested in Claude Code and Codex. Any agent whose hooks add a command's output to the context at those moments can run it.
+Tested in Claude Code and Codex. Another agent needs hooks at those moments whose input carries the same fields and whose `hookSpecificOutput.additionalContext` reaches the model.
 
 ## Set up
 
@@ -72,7 +77,7 @@ Pick one folder for the harness: your home folder, so every session gets it wher
 1. In that folder, install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
    ```sh
-   npx skills@1.11.0 add luca-bettermann/agent-harness -p
+   npx skills@1.11.0 add luca-bettermann/agent-harness -p -s '*'
    ```
 
    Add your base package of seams, if you have one, the same way.
@@ -82,7 +87,7 @@ Pick one folder for the harness: your home folder, so every session gets it wher
    - fills the bucket seams for your tools;
    - runs the self-test, then confirms it.
 
-To upgrade, run `npx skills@1.11.0 update` in the same folder.
+To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from v0.1, which installed globally, remove its old skills first.
 
 ## Develop
 
@@ -90,7 +95,7 @@ To upgrade, run `npx skills@1.11.0 update` in the same folder.
 npm test
 ```
 
-runs the `load` tests against recorded Claude Code and Codex hook payloads.
+runs the `load` tests in `test/` against recorded Claude Code and Codex hook payloads.
 
 ## Concepts and sources
 
