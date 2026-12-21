@@ -228,7 +228,7 @@ test('code word: present without --tested, absent with it, different each run', 
   assert.notEqual(lastLine(s1), lastLine(s2));
   assert.match(lastLine(session(proj, [], payload('codex-session-compact', proj), { agent: '.agents' }).text),
     /^code word: SessionStart:compact:[0-9a-f]{6}$/);
-  assert.match(lastLine(session(proj, [], payload('claude-subagent-start', proj)).text), /^code word: SubagentStart::[0-9a-f]{6}$/);
+  assert.match(lastLine(session(proj, [], payload('claude-subagent-start', proj)).text), /^code word: SubagentStart:[\w-]+:[0-9a-f]{6}$/);
   const k = run(proj, ['skill'], payload('claude-userpromptexpansion', proj)).text;
   assert.match(lastLine(k), /^code word: UserPromptExpansion:triage:[0-9a-f]{6}$/);
   assert.ok(k.startsWith('<skill name="triage">'));

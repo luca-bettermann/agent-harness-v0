@@ -9,11 +9,11 @@ A minimal, agent-agnostic structure for work done by people and coding agents to
 
 ## The buckets
 
-| Bucket | Holds | Lifetime |
+| Bucket | Holds | More |
 | --- | --- | --- |
-| Knowledge | what is known: references and pages | matures by revision |
-| Tasks | what is planned: tickets with acceptance criteria | transient; retired once what lasts has moved |
-| Source | what is built and versioned: code, docs, manuscripts, data | changes through change requests a person accepts |
+| Knowledge | what is known: references and pages | [docs/knowledge.md](docs/knowledge.md) |
+| Tasks | what is planned: tickets, transient | [docs/tasks.md](docs/tasks.md) |
+| Source | what is built and versioned, changed through change requests a person accepts | [docs/source.md](docs/source.md) |
 
 The rules for all three are in [`skills/harness/principles.md`](skills/harness/principles.md).
 
@@ -21,7 +21,7 @@ The rules for all three are in [`skills/harness/principles.md`](skills/harness/p
 
 | Skill | Does |
 | --- | --- |
-| `scope` | Grill the intent until it is clear, then cut it into tickets, one per outcome, each criterion with its check. |
+| `scope` | Plan as deep as asked: settle the decisions, map the work into outcomes, or cut tickets with criteria and checks. |
 | `implement` | Build one ready ticket in its own change request, checks first, and hand it over with a verdict. |
 | `verify` | Check a change request against its ticket, the principles and the standards: one verdict per version. |
 | `distill` | Move what lasts from tickets, the conversation or a source into Knowledge; retire the tickets. |
@@ -54,10 +54,12 @@ A seam is an ordinary skill that says *how* a core step is done here: test-first
 
 ## How it loads
 
-`skills/harness/load.mjs` (Node, no dependencies, no state) runs from the agent's hooks:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/load-dark.svg">
+  <img alt="Hooks call load at two moments. At every fresh context it prints the principles and the bucket seams the Buckets block picks. When a skill is called, typed or read, it prints that skill's seams and what its uses key names." src=".github/load-light.svg">
+</picture>
 
-- at every fresh context (session start, subagent start, after compaction): the principles and the project's bucket seams;
-- when a skill is called, typed or read: that skill's seams, and what its `metadata.uses` names (the shared refactor loop for `triage`, `garden`, `audit`; `implement`'s seams for `verify`).
+`skills/harness/load.mjs` (Node, no dependencies, no state) runs from the agent's hooks.
 
 Output comes in tagged blocks, warnings first. Until setup is confirmed, each output ends with a code word, which is how the self-test proves every path.
 
@@ -65,7 +67,7 @@ Tested in Claude Code and Codex. Any agent whose hooks add a command's output to
 
 ## Set up
 
-Pick one folder for the harness: your home folder, or a workspace folder that holds your repositories. Your agent sessions start there. Everything below stays in that folder; your repositories stay self-contained, each with only its own `AGENTS.md` about itself.
+Pick one folder for the harness: your home folder, so every session gets it wherever it starts; or a workspace folder above your repositories, if your sessions always start there. Everything below stays in that folder; your repositories stay self-contained, each with only its own `AGENTS.md` about itself.
 
 1. In that folder, install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 

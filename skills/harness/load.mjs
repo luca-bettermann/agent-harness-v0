@@ -180,7 +180,7 @@ function session(hook, opts) {
       out.push(tag('seam', { name: s.name, bucket, path: s.file }, s.body));
   if (hook.source === 'compact')
     out.push('If you were running a skill and its steps are no longer in your context, read its SKILL.md again.');
-  if (!opts.tested) out.push(codeWord(event, hook.source ?? ''));
+  if (!opts.tested) out.push(codeWord(event, hook.source ?? hook.agent_type ?? ''));
   return out.join('\n\n');
 }
 
