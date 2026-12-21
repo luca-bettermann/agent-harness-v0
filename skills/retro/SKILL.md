@@ -16,10 +16,10 @@ license: MIT
    effect, a step that cost more than it gave. Cite the evidence for each.
 3. Propose each fix at its root, a check before an instruction and removing
    before adding, in its home. A core skill's steps: a ticket where the harness
-   is developed. How work is done here: a seam. This project: its
+   is developed. How work is done here: a seam. This folder's work: its
    always-loaded instructions. A missing fact: its bucket.
 4. Present the proposals; the person decides each. Of the accepted ones,
-   apply those whose home this project owns and that are not Source; for
+   apply those whose home this folder owns and that are not Source; for
    the others, create a ticket in to scope, or where their home is
    developed.
 

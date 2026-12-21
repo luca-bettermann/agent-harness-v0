@@ -1,7 +1,8 @@
 # Principles
 
-Knowledge, Tasks and Source are the buckets. The project's always-loaded
-instructions say where each lives, in their Buckets block.
+Knowledge, Tasks and Source are the buckets. The always-loaded
+instructions of the folder the harness is set up in say where each lives,
+in their Buckets block.
 
 ## Core
 - One home per fact; everything else links to it. A choice that would look

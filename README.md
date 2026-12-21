@@ -54,7 +54,7 @@ A seam is an ordinary skill that says *how* a core step is done here: test-first
   metadata:
     extends: implement
   ```
-- A **bucket seam** is picked by the project's Buckets block: `- Tasks: team DEV (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
+- A **bucket seam** is picked by the folder's Buckets block: `- Tasks: team DEV (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
 - No skill takes a core skill's name.
 
 ## How it loads
