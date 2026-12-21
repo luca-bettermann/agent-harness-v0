@@ -63,26 +63,24 @@ Output comes in tagged blocks, warnings first. Until setup is confirmed, each ou
 
 Tested in Claude Code and Codex. Any agent whose hooks add a command's output to the context at those moments can run it.
 
-## Install
+## Set up
 
-The tested route is npm plus the [skills CLI](https://github.com/vercel-labs/skills). A project lists the harness as a dependency at a release tag; `skills sync` finds the skills of each direct dependency:
+Pick one folder for the harness: your home folder, or a workspace folder that holds your repositories. Your agent sessions start there. Everything below stays in that folder; your repositories stay self-contained, each with only its own `AGENTS.md` about itself.
 
-```json
-{
-  "devDependencies": { "agent-harness": "github:luca-bettermann/agent-harness#v0.2.0" }
-}
-```
+1. In that folder, install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
-```sh
-npm install
-npx skills@1.11.0 sync -y
-```
+   ```sh
+   npx skills@1.11.0 add luca-bettermann/agent-harness
+   ```
 
-A base package that brings the harness along lists it as a dependency and adds `"skills": ["npm:agent-harness"]` to its own `package.json`, so projects that depend on the base get both.
+   Add your base package of seams, if you have one, the same way.
+2. Start an agent session in that folder and ask it to read `.agents/skills/harness/setup.md`. With you, it:
+   - registers `load` in that folder's hook settings;
+   - writes the folder's `AGENTS.md`, with the Buckets block: where Knowledge, Tasks and Source live, and which seams each uses;
+   - fills the bucket seams for your tools;
+   - runs the self-test, then confirms it.
 
-Commit `package-lock.json` (it pins the commit) and `skills-lock.json` (it pins the content). Reproduce with `npm ci` and a frozen sync. npm 12 needs `allow-git` for Git dependencies.
-
-Then ask your agent to read `.agents/skills/harness/setup.md`. It registers the hooks, writes the Buckets block and the bucket seams with you, and runs the self-test.
+To upgrade, run `npx skills@1.11.0 update` in the same folder.
 
 ## Develop
 
