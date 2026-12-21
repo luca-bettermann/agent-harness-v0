@@ -37,9 +37,10 @@ license: MIT
    decisions recorded in Knowledge and Source. The plan is `implement`'s.
 4. Show the tickets (title, outcome, blockers, and for full depth criteria
    with checks) and revise them until the person approves.
-5. Publish exactly what was approved, in blocker order: edit the ticket you started from into one of
-   them, create the rest, and update the blockers of tickets that depended
-   on it. Set mapped tickets to scope, and fully cut tickets ready.
+5. Publish exactly what was approved, in blocker order: edit the ticket
+   you started from into one of them, create the rest, and update the
+   blockers of tickets that depended on it. Set mapped tickets to scope,
+   and fully cut tickets ready.
 
 Done when every decision is the person's answer or a listed settled one;
 for map and full depth, also when every approved ticket is in its state
