@@ -1,25 +1,35 @@
 ---
 name: implement
-description: "Implement one ticket on its own branch: agree the checks, build them first, verify in every iteration, open a pull request."
-disable-model-invocation: true
+description: >-
+  Build one ready ticket in a change request of its own. Plan, build the
+  agreed checks first, verify after each step, and hand the change request
+  over with a verdict ready to accept. Use when the user names a ticket to
+  build.
+license: MIT
 ---
-
-<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see LICENSE-mattpocock-skills): skills/engineering/implement, with skills/engineering/tdd as the reference file tdd.md. Changes: one ticket per session on its own branch (principle: explicit intent); a check is agreed for every acceptance criterion before building, a test or an outcome check, because results in domain work are often plots and values rather than code paths; `verify` replaces "run the test suite" and `code-review`; the work ends at an open pull request, which a person reviews and `close` merges; the last `verify` runs in a fresh agent, because Matt's `code-review` reviews with fresh eyes. -->
 
 # Implement
 
-Implement the ticket the user names, and only that ticket. Call the Skill tool with `principles` first.
+1. Read the ticket: state its outcome, criteria and checks. Start only a
+   ready ticket whose blockers are all closed or retired as accepted;
+   otherwise say what is missing. A ticket already in progress resumes on
+   its change request.
+2. Start: set it in progress and open or resume its change request, which
+   names the ticket and where no one else writes.
+3. Plan how each check is built, and the parts. Parts built in parallel are
+   isolated from each other and joined before the final verify. If a check
+   can't be built as agreed, stop, log why and what exists, and set the
+   ticket back to the state to scope.
+4. Build the checks first. A reason that must last is recorded in Source,
+   in the change request.
+5. Run `verify` on each new version, the joined one included; fix and
+   repeat until the verdict is ready to accept.
+6. Hand over: have `verify` post that verdict on the change request, and
+   log the Outcome (what was built, the decisions and their reasons),
+   linking the verdict and listing first what the person must judge. Each
+   finding outside the ticket becomes a ticket in backlog.
 
-The issue tracker should have been provided to you in `docs/agents/issue-tracker.md`. If not, tell the user to run `/setup-agent-harness`.
-
-1. **Read the ticket** as the tracker file describes, and state its title and acceptance criteria before starting. If the reference is ambiguous, ask. If a ticket it is blocked by is still open, stop and tell the user.
-2. **Branch.** Pull the main branch, then work on the ticket's own branch, named after the ticket. Start the ticket as the tracker file describes.
-3. **Agree the checks** with the user, one per acceptance criterion: a **test** at a seam, or an **outcome check** (a plot, render, screenshot, or a value within limits) that `verify` builds into `verify/<ticket>/`. When only a person can decide a criterion, add "(judged by a person)" to its line. Post the list as a **Checks** log entry on the ticket, then wait for the user's yes before building. When no one can answer (an unattended run), mark the entry *unconfirmed*, go on, and list it first in the pull request description.
-4. **Build the checks first.** Tests go red → green, one slice at a time, following [tdd.md](tdd.md); an outcome check exists before the output it checks.
-5. **Verify in every iteration.** Call the Skill tool with `verify` after each change that produces output. Fix and repeat until it reports ready to merge.
-6. **Verify with fresh eyes.** Start a subagent that runs `verify` with only the ticket's ID and the branch, and posts the **Verify** entry. Fix what it reports and run it again until its verdict is ready to merge.
-7. **Commit and push** to the ticket's branch, with commit messages that name the ticket, and open a pull request that names it. Files the work generates (caches, build output, check outputs outside `verify/`) go into `.gitignore`, not into the commit.
-
-Work outside the ticket's scope stays off this branch: note it for the user.
-
-Done when the fresh agent's **Verify** entry on the ticket says ready to merge and the pull request is open for a person to review and merge.
+Done when the change request is handed over with a verdict ready to accept
+for its latest version, the Outcome is logged, and every outside finding is
+a ticket. A person accepts the change request; the ticket is then closed
+with its criteria ticked, and `triage` closes any that stayed open.
