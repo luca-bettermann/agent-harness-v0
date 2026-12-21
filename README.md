@@ -72,7 +72,7 @@ Pick one folder for the harness: your home folder, so every session gets it wher
 1. In that folder, install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
    ```sh
-   npx skills@1.11.0 add luca-bettermann/agent-harness
+   npx skills@1.11.0 add luca-bettermann/agent-harness -p
    ```
 
    Add your base package of seams, if you have one, the same way.

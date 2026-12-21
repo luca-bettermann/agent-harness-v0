@@ -8,18 +8,22 @@ the person approves the write.
 1. Hooks: propose the registration for this agent in this folder's hook
    settings, then write it. Session start, subagent start and after
    compaction run `load session --instructions <absolute path of this
-   folder's AGENTS.md>`; calling, reading or typing a skill runs
-   `load skill`. Every command calls `load` by its absolute path under this
+   folder's AGENTS.md>`; every tool call and every typed prompt runs
+   `load skill`, which itself finds the skill called, typed or read. Every command calls `load` by its absolute path under this
    folder's `.agents/skills/harness/`. Make this folder's `AGENTS.md` the
    agent's own instructions where the agent doesn't read it there (Claude
-   Code: `~/.claude/CLAUDE.md` importing it with `@`). Where the agent asks
-   for trust in the folder or its hooks (Codex), the person gives it.
-2. Buckets, one at a time: look up where the bucket lives and which
-   installed seams fit its tool; run `load session` and fill every slot it
-   reports missing, from what the tool itself reports, in a seam in this
-   folder's `.agents/skills/`; ask only the gaps, including what one
-   outcome is here and any state the tool changes on its own. Show the
-   seams and the bucket's line together, then write them:
+   Code: `~/.claude/CLAUDE.md` importing it with `@`; Codex:
+   `~/.codex/AGENTS.md` linking to it). Where the agent asks for trust in
+   the folder or its hooks (Codex), the person gives it. A file the agent
+   may not write, it shows the person, who writes it.
+2. Buckets: look up where each bucket lives and which installed seams fit
+   its tool; ask only the gaps, including what one outcome is here and any
+   state the tool changes on its own. Draft the bucket's line, then run
+   `load session` and fill every slot it reports missing, from what the
+   tool itself reports, in a seam in this folder's `.agents/skills/`. A
+   seam says how the tool works and names no path or place of this folder;
+   those go in the line. Show the seams and the lines together, then write
+   them:
 
    ```
    ## Buckets
