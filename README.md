@@ -1,93 +1,106 @@
 # agent-harness
 
-Give your agents rules, memory, a clear task and eyes. A personal, project-agnostic set of agent skills for work done by people and coding agents together: four buckets, six arrows, one skill per arrow, all in plain Markdown.
+A minimal, agent-agnostic structure for work done by people and coding agents together: three buckets, one page of principles, eight workflows, and seams for everything that is taste. Plain Markdown skills in the [Agent Skills](https://agentskills.io) format, plus one small script that loads them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
-  <img alt="Instructions sit above Knowledge, Tasks and Code and instruct each of them; retro loops on Instructions. Knowledge and Tasks connect by scope and promote, Tasks and Code by implement and close; verify loops on Code." src=".github/environment-light.svg">
+  <img alt="Knowledge, Tasks and Source around the agentic session. distill writes Knowledge, scope writes Tasks, implement writes Source in a change request a person accepts, verify loops on implement. Loops: retro on the session, garden on Knowledge, triage on Tasks, audit on Source." src=".github/environment-light.svg">
 </picture>
 
-Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with three principles.
+## The buckets
 
-## The concept
-
-Work lives in four **buckets**:
-
-| Bucket | What it holds | Where |
+| Bucket | Holds | More |
 | --- | --- | --- |
-| Instructions | how work is done | the skills, and your project's `AGENTS.md` or `CLAUDE.md` |
-| Knowledge | what is known | the project's knowledge base, `docs/` by default |
-| Tasks | what is planned | the project's issue tracker |
-| Code | what is built | the project's repository |
+| Knowledge | what is known: references and pages | [docs/knowledge.md](docs/knowledge.md) |
+| Tasks | what is planned: tickets, transient | [docs/tasks.md](docs/tasks.md) |
+| Source | what is built and versioned, changed through change requests a person accepts | [docs/source.md](docs/source.md) |
 
-Six **arrows** move work between them, one skill each. A person starts each arrow by typing its skill; the work can be done by a person or an agent.
-
-| Arrow | From → to | Skill |
-| --- | --- | --- |
-| scope | Knowledge → Tasks | `/scope`: grill the intent, then cut it into tickets with acceptance criteria |
-| implement | Tasks → Code | `/implement`: one ticket on its own branch, checks first |
-| verify | Code ⟲ | `/verify`: check the work against every criterion; `implement` and `close` run it too |
-| close | Code → Tasks | `/close`: tick the criteria, write the outcome, merge, close the ticket |
-| promote | Tasks → Knowledge | `/promote`: move what lasts into the knowledge base, retire the tickets |
-| retro | Instructions ⟲ | `/retro`: look back at a session and propose changes to the skills and instructions |
-
-Three **principles** decide every case the steps leave open (full text: [`skills/principles`](skills/principles/SKILL.md)):
-
-- **A single, shared source of truth.** Every fact has one home that everyone can reach.
-- **An explicit, verifiable intent.** Work starts from a ticket whose criteria a check can confirm.
-- **Work is transient, knowledge persists.** What lasts is promoted to the knowledge base; the ticket is retired, and what the work created is removed.
-
-## Install
-
-Once per machine, for every agent you use (Claude Code, Codex, Cursor, Gemini CLI and [many more](https://github.com/vercel-labs/skills)):
-
-```sh
-npx skills add luca-bettermann/agent-harness -g
-```
-
-Then once per project, in your agent: `/setup-agent-harness`. It asks where the project's tickets and knowledge live and writes the answers into the project.
-
-## What is shared and what is yours
-
-The skills are yours: installed on your machine, the same for every project. Everything about a project lives in the project, where the whole team reaches it:
-
-| Piece | Lives in | Shared with the team |
-| --- | --- | --- |
-| The skills | your machine (`-g`) | no; each person installs them |
-| `docs/agents/issue-tracker.md`: where tickets live and how the skills use the tracker | the project repo | yes, committed |
-| `docs/agents/domain.md`: where the knowledge base lives, its index, the personal-notes folder | the project repo | yes, committed |
-| The knowledge base | where `domain.md` says, `docs/` by default | yes |
-| Tickets and their log entries (**Checks**, **Verify**, **Outcome**), the label `promoted` | the tracker | yes |
-| `verify/<ticket>/` (outputs to look at) and the personal-notes folder | your clone | no, gitignored |
-
-The skills find a project's setup by these two fixed paths, so the same skills work in every project.
-
-## Make it yours
-
-Change the skills as your work needs, as Matt Pocock recommends for his. `/retro` after a session proposes changes to the skills and your instructions, in order of severity; tell your agent to apply the ones you want.
-
-`npx skills update` replaces a skill you changed with the new version, without asking. Run `npx skills check` first: it lists the skills with local changes. `npx skills add luca-bettermann/agent-harness@<version> -g` installs a fixed release.
+The rules for all three are in [`skills/harness/principles.md`](skills/harness/principles.md).
 
 ## The skills
 
-| Skill | Built from | Why it differs |
-| --- | --- | --- |
-| [`scope`](skills/scope/SKILL.md) | Matt Pocock's `grilling`, then `to-tickets` | One command per arrow; every ticket gets acceptance criteria that `verify` can check. |
-| [`implement`](skills/implement/SKILL.md) | Matt Pocock's `implement`, with `tdd` | One ticket per branch; a check agreed per criterion, a test or an outcome check, because domain results are often plots and values; `verify` in every iteration. |
-| [`verify`](skills/verify/SKILL.md) | ours, in place of `code-review` | Reviews the diff like `code-review`, and adds outcome checks. |
-| [`close`](skills/close/SKILL.md) | ours | Writes the outcome on the ticket and removes what the work created. |
-| [`promote`](skills/promote/SKILL.md) | ours | Moves results and decisions from finished tickets into the knowledge base. |
-| [`retro`](skills/retro/SKILL.md) | Matt Pocock's `retro` | Unchanged. |
-| [`setup-agent-harness`](skills/setup-agent-harness/SKILL.md) | Matt Pocock's `setup-matt-pocock-skills` | Also records the knowledge base and the gitignored folders, and the tracker operations `close` and `promote` need. |
-| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Matt Pocock's `writing-for-agents` | Unchanged; `retro` uses it. |
-| [`principles`](skills/principles/SKILL.md) | ours | The three principles, loaded by the other skills. |
+| Skill | Does |
+| --- | --- |
+| `scope` | Plan as deep as asked: settle the decisions, map the work into outcomes, or cut tickets with criteria and checks. |
+| `implement` | Build one ready ticket in its own change request, checks first, and hand it over with a verdict. |
+| `verify` | Check a change request against its ticket, the principles and the standards: one verdict per version. |
+| `distill` | Move what lasts from tickets, the conversation or a source into Knowledge; retire the tickets. |
+| `triage` | Tidy the tickets and decide what comes next. |
+| `garden` | Tend Knowledge: reachability, links, claims. |
+| `audit` | Review part of Source: requirements first, then what is unmet, unrequested or too complex, then standards. |
+| `retro` | Look back at a session and send each lesson to its home. |
+| `harness` | Not called: the principles, the loop `triage`, `garden` and `audit` share, the `load` script and `setup.md`. |
 
-Each file names its source and every change in a comment at the top.
+## Three layers
 
-## Credits
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/layers-dark.svg">
+  <img alt="The folder you work in can pin a base package, which builds on agent-harness. The agent reads the bucket locations and the workflow steps; the hooks add the principles, the selected seams and the shared refactor loop." src=".github/layers-light.svg">
+</picture>
 
-Built from [Matt Pocock's skills](https://github.com/mattpocock/skills), version 1.3.2, under the MIT license in [LICENSE-mattpocock-skills](LICENSE-mattpocock-skills); each skill built from them carries a copy.
+Where a line belongs depends on what makes it change:
 
-## License
+- **Nothing** (the same for everyone): this harness.
+- **The person**: a base package of seams and extras, such as `agent-base`.
+- **The place you work** (your home folder or a workspace): its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions.
 
-MIT, see [LICENSE](LICENSE).
+## Seams
+
+A seam is an ordinary skill that says *how* a core step is done here: test-first in `implement`, how Linear maps the ticket states, how Git carries a change request. Core skills decide what happens; seams decide how. A seam never adds or skips a step.
+
+- A **workflow seam** names the skills (or the shared `refactor` loop) it extends, separated by spaces, in its frontmatter:
+
+  ```yaml
+  metadata:
+    extends: implement
+  ```
+- A **bucket seam** is picked by the folder's Buckets block: `- Tasks: team DEV (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
+- No skill takes a core skill's name.
+
+## How it loads
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/load-dark.svg">
+  <img alt="Hooks call load at two moments. At every fresh context it prints the principles and the bucket seams the Buckets block picks. When a skill is called, typed or read, it prints that skill's seams, plus the refactor loop for triage, garden and audit and implement's seams for verify." src=".github/load-light.svg">
+</picture>
+
+`skills/harness/load.mjs` (Node 20 or later, no dependencies, no state) runs from the agent's hooks.
+
+Output comes in tagged blocks, warnings first. Until setup is confirmed, each output ends with a code word, which is how the self-test proves every path.
+
+Tested in Claude Code and Codex. Another agent needs hooks at those moments whose input carries the same fields and whose `hookSpecificOutput.additionalContext` reaches the model.
+
+## Set up
+
+Pick one folder for the harness: your home folder, so every session gets it wherever it starts; or a workspace folder above your repositories, if your sessions always start there. Everything below stays in that folder; your repositories stay self-contained, each with only its own `AGENTS.md` about itself.
+
+1. In that folder, install the skills with the [skills CLI](https://github.com/vercel-labs/skills):
+
+   ```sh
+   npx skills@1.11.0 add luca-bettermann/agent-harness -p -s '*'
+   ```
+
+   Add your base package of seams, if you have one, the same way.
+2. Start an agent session in that folder and ask it to read `.agents/skills/harness/setup.md`. With you, it:
+   - registers `load` in that folder's hook settings;
+   - writes the folder's `AGENTS.md`, with the Buckets block: where Knowledge, Tasks and Source live, and which seams each uses;
+   - fills the bucket seams for your tools;
+   - runs the self-test, then confirms it.
+
+To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from v0.1, which installed globally, remove its old skills first.
+
+## Develop
+
+```sh
+npm test
+```
+
+runs the `load` tests in `test/` against recorded Claude Code and Codex hook payloads.
+
+## Concepts and sources
+
+The harness builds on the [Agent Skills specification](https://agentskills.io); Andrej Karpathy's LLM wiki and his notes on LLM coding pitfalls; Fred Brooks, *No Silver Bullet*; digital gardens; Matt Pocock's [skills](https://github.com/mattpocock/skills), from which `scope`, `implement`, `triage`, `audit` and `retro` are built (his licence travels with them); Architecture Decision Records; and the skills CLI.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE) and, for the skills built from Matt Pocock's, `LICENSE-mattpocock-skills`.
