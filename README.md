@@ -42,7 +42,7 @@ Where a line belongs depends on what makes it change:
 
 - **Nothing** (the same for everyone): this harness.
 - **The person**: a base package of seams and extras, such as `agent-base`.
-- **The project**: its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions.
+- **The place you work** (your home folder or a workspace): its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions. Repositories stay self-contained: their own `AGENTS.md` describes only themselves.
 
 ## Seams
 
