@@ -12,7 +12,7 @@ What is known: **references** (sources as received, or links to where they live)
 
 - Every page is reachable from one **entry point**. What that is (an index page, a search tool) is said by the Knowledge seam your Buckets block picks; it fills the slot `Name: entry point`.
 - Pages link densely to each other, at any scale; a page about a whole links to its parts.
-- `garden` tends it: it finds unreachable pages, broken links and claims Source or the references no longer support, and fixes what you approve.
+- `garden` evolves it with the work: it consolidates overlapping or mixed pages, finds gaps (a concept with no page, a question left open), and repairs unreachable pages, broken links and claims Source or the references no longer support, as you approve.
 
 ## What it is not
 

@@ -26,7 +26,7 @@ The rules for all three are in [`skills/harness/principles.md`](skills/harness/p
 | `verify` | Check a change request against its ticket, the principles and the standards: one verdict per version. |
 | `distill` | Move what lasts from tickets, the conversation or a source into Knowledge; retire the tickets. |
 | `triage` | Tidy the tickets and decide what comes next. |
-| `garden` | Keep Knowledge usable: find pages nothing links to, broken links, and claims that Source or the references no longer support; fix what you approve. |
+| `garden` | Evolve Knowledge with the work: consolidate concepts, find gaps, repair unreachable pages, broken links and outdated claims. |
 | `audit` | Review part of Source: requirements first, then what is unmet, unrequested or too complex, then standards. |
 | `retro` | Look back at a session and send each lesson to its home. |
 
