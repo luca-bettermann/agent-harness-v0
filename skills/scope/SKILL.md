@@ -16,28 +16,19 @@ license: MIT
    only), map (outcomes and blockers), or full (criteria and checks).
 2. Grill: settle what you can. Look facts up, and decide what the
    principles or recorded decisions settle, naming which one. Bring the
-   person what they leave open (scope, priority, trade-offs, taste): every
-   open decision that depends on no other open one, in one round, worded so
-   "yes" accepts your recommendation:
-
-   ```
-   ❓ **Q1. <title>**: <question, with the options if there are any>
-   ➡️ <recommended answer>
-
-   Settled (overturn any): <decision>, from <principle or decision>
-   ```
-
-   A pending lookup holds back only the questions that depend on it. After
-   each answer, recompute what is open, including what an overturned
-   decision reopens. Repeat until no decision is open and the person
-   confirms the shared understanding.
+   person what they leave open (scope, priority, trade-offs, taste), in
+   rounds, with what you settled listed for them to overturn. A pending
+   lookup holds back only the questions that depend on it. After each
+   answer, recompute what is open, including what an overturned decision
+   reopens. Repeat until no decision is open and the person confirms the
+   shared understanding.
 3. Cut: one ticket per outcome, with its blockers. For full depth, each
    ticket also gets its acceptance criteria and the check for each (a
    criterion no check could confirm is rewritten). Keep to the terms and
    decisions recorded in Knowledge and Source. The plan is `implement`'s.
 4. Show the tickets (title, outcome, blockers, and for full depth criteria
-   with checks) and revise them until the person approves.
-5. Publish exactly what was approved, in blocker order: edit the ticket
+   with checks); the person approves, in rounds.
+5. Publish in blocker order: edit the ticket
    you started from into one of them, create the rest, and update the
    blockers of tickets that depended on it. Set mapped tickets to scope,
    and fully cut tickets ready.

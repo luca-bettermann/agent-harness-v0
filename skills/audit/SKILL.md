@@ -16,7 +16,7 @@ step 2, read each group in this order:
 
 1. Requirements: state what the part is meant to do, from its recorded
    decisions and docs, Knowledge, the tickets that built it, its callers
-   and tests; mark what you inferred. The person corrects or accepts them;
+   and tests; mark what you inferred. The person corrects or accepts them, in rounds;
    each correction becomes a ticket that records it in Source as a
    decision.
 2. Against them: each requirement not met, each piece of code that serves

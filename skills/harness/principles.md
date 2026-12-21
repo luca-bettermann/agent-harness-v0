@@ -9,6 +9,17 @@ in their Buckets block.
   arbitrary carries its reason there.
 - Understand before acting: state your assumptions, raise other readings,
   ask when something is unclear. A claim is checked or marked as a guess.
+  Ask in rounds: every open question that depends on no other open one,
+  numbered, each with your recommendation, worded so "yes" accepts it.
+
+  ```
+  ❓ **Q1. <title>**: <question, with the options if there are any>
+  ➡️ <recommended answer>
+
+  Settled (overturn any): <decision>, from <principle or decision>
+  ```
+- A person approves what lasts in a bucket (a page, a ticket beyond
+  backlog, an accepted change request), and exactly that is written.
 - Prefer less: the simplest sound solution to the real, current need, fixed
   at its root; a change removes what it replaces.
 
