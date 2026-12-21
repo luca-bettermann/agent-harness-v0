@@ -26,10 +26,11 @@ The rules for all three are in [`skills/harness/principles.md`](skills/harness/p
 | `verify` | Check a change request against its ticket, the principles and the standards: one verdict per version. |
 | `distill` | Move what lasts from tickets, the conversation or a source into Knowledge; retire the tickets. |
 | `triage` | Tidy the tickets and decide what comes next. |
-| `garden` | Tend Knowledge: reachability, links, claims. |
+| `garden` | Keep Knowledge usable: find pages nothing links to, broken links, and claims that Source or the references no longer support; fix what you approve. |
 | `audit` | Review part of Source: requirements first, then what is unmet, unrequested or too complex, then standards. |
 | `retro` | Look back at a session and send each lesson to its home. |
-| `harness` | Not called: the principles, the loop `triage`, `garden` and `audit` share, the `load` script and `setup.md`. |
+
+The eight are the workflows you call. Beside them, the installer also places a `harness` folder. It is packaged as a skill only so that installers copy it; you never call it. It holds the principles, the loop `triage`, `garden` and `audit` share, the `load` script and `setup.md`.
 
 ## Three layers
 
@@ -46,7 +47,13 @@ Where a line belongs depends on what makes it change:
 
 ## Seams
 
-A seam is an ordinary skill that says *how* a core step is done here: test-first in `implement`, how Linear maps the ticket states, how Git carries a change request. Core skills decide what happens; seams decide how. A seam never adds or skips a step.
+Seams tailor the harness. The core skills decide *what* happens and are the same for everyone; a seam says *how* a step is done in the tools and with the work preferences of a person or a team. For example, a seam could:
+
+- have `implement` work test-first;
+- say how Linear maps the ticket states;
+- say how Git carries a change request.
+
+A seam is an ordinary skill. It never adds or skips a step.
 
 - A **workflow seam** names the skills (or the shared `refactor` loop) it extends, separated by spaces, in its frontmatter:
 
@@ -81,11 +88,13 @@ Pick one folder for the harness: your home folder, so every session gets it wher
    ```
 
    Add your base package of seams, if you have one, the same way.
-2. Start an agent session in that folder and ask it to read `.agents/skills/harness/setup.md`. With you, it:
+2. Once, for each agent you use: start a session in that folder and ask it to read `.agents/skills/harness/setup.md`. With you, it:
    - registers `load` in that folder's hook settings;
    - writes the folder's `AGENTS.md`, with the Buckets block: where Knowledge, Tasks and Source live, and which seams each uses;
    - fills the bucket seams for your tools;
    - runs the self-test, then confirms it.
+
+After that, nothing is asked for: every session started in that folder loads the principles and your seams by itself, and each skill brings its seams when it is used.
 
 To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from v0.1, which installed globally, remove its old skills first.
 
