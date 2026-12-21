@@ -60,6 +60,7 @@ const words = v => (v ?? '').split(/\s+/).filter(Boolean);
 
 const isDir = p => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };
 const isFile = p => { try { return fs.statSync(p).isFile(); } catch { return false; } };
+const real = p => { try { return fs.realpathSync(p); } catch { return null; } };
 
 function installed() {
   const skills = [];
@@ -160,7 +161,8 @@ function session(hook, opts) {
   const bucketSlots = slots(principles);
   for (const bucket of BUCKETS) {
     const entry = buckets?.[bucket];
-    if (!entry || !entry.seams.length || missing.has(bucket)) continue; // no cascade
+    if (buckets && !entry) warnings.push(`no line for ${bucket} in the Buckets block`);
+    if (!entry || missing.has(bucket)) continue; // no cascade
     const filled = new Set(entry.seams.flatMap(n => headingsOf(byName.get(n).body))
       .filter(h => h.hasContent).map(h => h.text));
     const open = (bucketSlots[bucket] ?? []).filter(slot => !filled.has(slot.toLowerCase()));
@@ -194,12 +196,14 @@ function calledSkills(hook, skills) {
     add(hook.command_name.replace(/^\//, ''));
   if (hook.hook_event_name === 'UserPromptSubmit' && typeof hook.prompt === 'string')
     for (const m of hook.prompt.matchAll(/(?<![\w$-])\$([\w-]+)(?![\w-])/g)) add(m[1]);
-  // A SKILL.md path in any string of the tool input, absolute or relative to the hook's cwd.
+  // A SKILL.md path in any string of the tool input, absolute or relative to the hook's cwd,
+  // that is an installed skill's file, also through another agent's linked skills folder.
   const cwd = hook.cwd ?? process.cwd();
   const strings = v => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
   for (const str of strings(input))
     for (const [token] of str.matchAll(/[^\s'"`=<>|;&()]*SKILL\.md/g)) {
-      const s = skills.find(s => path.resolve(cwd, token) === s.file);
+      const file = path.resolve(cwd, token), r = real(file);
+      const s = skills.find(s => file === s.file || (r !== null && r === real(s.file)));
       if (s) add(s.name);
     }
   return found;

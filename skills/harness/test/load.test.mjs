@@ -318,9 +318,15 @@ test('warning: a seam named in the Buckets block is not installed, without a slo
   assert.deepEqual(warns(project()), []);
 });
 
-test('no slot warning for a bucket whose line or seams are missing', () => {
-  const instructions = BUCKETS.replace('- Source: this repository (seams: git-flow)\n', '').replace(' (seams: tracker)', '');
-  assert.deepEqual(warns(project({ instructions })), []);
+test('a bucket without a line warns once; a line without seams leaves every slot open', () => {
+  const noLine = BUCKETS.replace('- Source: this repository (seams: git-flow)\n', '');
+  const a = warns(project({ instructions: noLine }));
+  assert.equal(a.length, 1);
+  assert.match(a[0], /^- no line for Source in the Buckets block/);
+  const noSeams = BUCKETS.replace(' (seams: tracker)', '');
+  const b = warns(project({ instructions: noSeams }));
+  assert.equal(b.length, 1);
+  assert.match(b[0], /^- Tasks: no selected seam fills "Name: what one outcome is here"/);
 });
 
 test('warning: extends or uses that names nothing', () => {
@@ -393,4 +399,12 @@ test('the symlinked install finds base and project seams through both agent fold
     const t = run(proj, ['skill', '--tested'], payload('claude-posttooluse-skill', proj), { agent }).text;
     assert.deepEqual(seamNames(t), ['refactor-style', 'triage-labels'], 'base seams');
   }
+});
+
+test('a Claude read of .claude/skills/<x>/SKILL.md counts when load is called through .agents', () => {
+  const proj = project({ layout: 'linked' });
+  const hook = payload('claude-posttooluse-read', proj);
+  hook.tool_input.file_path = path.join(proj, '.claude/skills/implement/SKILL.md');
+  const r = run(proj, ['skill', '--tested'], hook, { agent: '.agents' });
+  assert.deepEqual(seamNames(r.text), ['tdd']);
 });
